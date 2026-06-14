@@ -1,0 +1,266 @@
+.chat-app{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    background: #242424;
+
+}
+
+.chat-list{
+    width: 50%;
+    height: 100%;
+    background-color: #2a2a2a;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+}
+
+.chat-list-header{
+    width:100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 1rem;
+    color: #d0d0d0;
+}
+
+.chat-list-header h2{
+    font-family: 'Exo 2', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+
+.chat-list-header i{
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+.chat-list-item{
+    width: 100%;
+    height: 6rem;
+    background-color: #313131;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 .5rem .5rem rgba(0,0,0,0.1);
+}
+
+.chat-list-item.active{
+    background: #3a3a3a;
+    border: 1px solid #555555;
+}
+
+.chat-list-item h4{
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #f2f2f2;
+}
+
+.chat-list-item.active h4{
+    color: #ffffff;
+}
+
+.chat-list-item i{
+    font-size: 2.5rem;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.close-list{
+    display: none;
+}
+
+.chat-window {
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #252525;
+}
+
+.chat-title {
+    width: 100%;
+    min-height: 8rem;
+    background-color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 2rem;
+}
+
+.chat-title h3 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: #f4f4f4;
+    letter-spacing: .1rem;
+}
+
+.arrow {
+    font-size: 4rem;
+    color: #d0d0d0;
+    transform: rotate(180deg);
+    cursor: pointer;
+}
+
+.chat {
+    width: 100%;
+    flex-grow: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 4rem;
+    overflow-y: auto;
+    background: #252525;
+}
+
+.chat::-webkit-scrollbar {
+    display: none;
+}
+
+.prompt, .response {
+    max-width: 80%;
+    padding: 2rem;
+    font-size: 1.6rem;
+    color: #f7f7f7;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.2);
+}
+
+.prompt {
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    align-self: flex-end;
+    border-radius: 3rem 0 3rem 3rem;
+    text-align: right;
+}
+
+.response {
+    background: linear-gradient(135deg, #343434, #2a2a2a);
+    border-radius: 0 3rem 3rem 3rem;
+    align-self: flex-start;
+    text-align: left;
+}
+
+.prompt span, .response span {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.4rem;
+    display: block;
+    margin-top: .5rem;
+}
+
+.typing {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.6rem;
+    color: #d0d0d0;
+    margin-top: auto;
+}
+
+.msg-form {
+    width: 100%;
+    height: 10rem;
+    background-color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 -.2rem .5rem rgba(0,0,0,0.1);
+    padding-right: 5rem;
+    position: relative;
+}
+
+.msg-form i {
+    font-size: 2.5rem;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.emoji {
+    width: 10rem;
+    display: flex;
+    justify-content: center;
+}
+
+.msg-input {
+    height: 100%;
+    flex-grow: 1;
+    background-color: transparent;
+    border: none;
+    font-size: 1.8rem;
+    color: #f4f4f4;
+}
+
+.msg-input::placeholder {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: #c9c9c9;
+}
+
+.picker {
+    position: absolute;
+    bottom: 7rem;
+    left: 8rem;
+}
+
+.picker .epr-body::webkit-scrollbar {
+    display: none;
+}
+
+.picker .epr-body {
+    scrollbar-width: none;
+}
+
+@media (max-width: 900px) {
+    .chat-app {
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    .chat-list {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 40%;
+        height: 100%;
+        transform: translateX(-100%);
+        z-index: 1000;
+    }
+
+    .chat-list.show {
+        transform: translateX(0);
+    }
+
+    .chat-window {
+        width: 100%;
+    }
+
+    .chat-title h3{
+        padding-left: 5rem;
+    }
+
+    .chat-title i.bx-menu{
+        font-size: 3rem;
+        color: #fff;
+        display: block;
+        cursor: pointer;
+        position: absolute;
+    }
+
+    .close-list {
+        display: block;
+        font-size: 2.5rem;
+        color: #fff;
+        cursor: pointer;
+    }
+
+
+}
+
+@media (max-width: 500px) {
+    .chat-list {
+        width: 60%;
+    }
+
+    .picker{
+        left: 1rem;
+    }
+}
